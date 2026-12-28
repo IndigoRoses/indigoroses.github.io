@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chantelle Shumba: data engineering and analytics portfolio</title>
+<meta name="description" content="Portfolio of Chantelle Shumba, a Microsoft Certified Fabric Data Engineer and Analytics Engineer in Cape Town. Projects in SQL, Python, Power BI and Cloudflare, with experience, certifications and skills.">
+<link rel="canonical" href="https://indigoroses.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indigoroses.github.io/">
+<meta property="og:title" content="Chantelle Shumba: data engineering and analytics portfolio">
+<meta property="og:description" content="Data models, pipelines and dashboards, with a strong focus on data quality.">
+<meta property="og:image" content="https://indigoroses.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chantelle Shumba, data engineering and analytics portfolio, beside a dashboard from one of her projects.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161c3f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="#top">Chantelle Shumba</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="intro" aria-labelledby="name">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="name">Chantelle Shumba</h1>
+        <p class="role">Microsoft Certified Fabric Data Engineer and Analytics Engineer</p>
+        <p class="about">I build data models, pipelines and dashboards, with a strong focus on data quality. My work covers healthcare, research and commercial real estate.</p>
+        <div class="actions">
+          <a class="button" href="#projects">View projects</a>
+          <a class="button plain" href="https://www.linkedin.com/in/chantelle-shumba-159bab216">LinkedIn</a>
+          <a class="button plain" href="https://github.com/IndigoRoses">GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/hotel-room-cleans.webp" width="1400" height="900" alt="The Room Cleans page of a hotel dashboard: 3,417 cleans completed, a chart of the mix by month showing turndown service starting in March, and the volume for each month.">
+        <figcaption>Hotel Operations Analytics, built on synthetic data</figcaption>
+      </figure>
+    </div>
+    <dl class="glance">
+      <div><dt>Current role</dt><dd>Data Analyst at Arealytics, Cape Town</dd></div>
+      <div><dt>Certifications</dt><dd>Microsoft <span class="keep">DP-700</span> and <span class="keep">DP-600</span></dd></div>
+      <div><dt>Core tools</dt><dd>SQL, Python, Power BI, Microsoft Fabric</dd></div>
+      <div><dt>Education</dt><dd>BSc (Med) Honours in Bioinformatics, UCT</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project" id="hotel">
+      <header>
+        <h3>Hotel Operations Analytics</h3>
+        <p>A nine-page Power BI report that answers nine operational questions for a <span class="keep">12-room</span> hotel.</p>
+      </header>
+      <div class="main">
+        <figure class="visual shot">
+          <a href="https://indigoroses.github.io/hotel-operations-analytics/">
+            <picture>
+              <source media="(max-width: 620px)" srcset="assets/hotel-morning-brief-small.webp" width="690" height="480">
+              <img src="assets/hotel-morning-brief.webp" width="1400" height="934" alt="The Morning Brief page: 76 open items, 71 of them past their target, a chart showing how old the backlog is, and a board with the state of each room.">
+            </picture>
+          </a>
+          <figcaption>The Morning Brief, a daily summary of open work and room status</figcaption>
+        </figure>
+        <div class="side">
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Design and development</dd></div>
+            <div><dt>Tools</dt><dd>T-SQL, Power BI, DAX, Python</dd></div>
+            <div><dt>Data</dt><dd>Synthetic, generated from a fixed seed</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="button" href="https://indigoroses.github.io/hotel-operations-analytics/">View live dashboard</a>
+            <a class="button plain" href="https://github.com/IndigoRoses/hotel-operations-analytics">View code</a>
+          </div>
+        </div>
+      </div>
+      <div class="case">
+        <div><h4>Problem</h4><p>The source was a generic form-capture platform, supplied as table and column names only. Nothing in it mentions a room, a clean or a housekeeper, and there were no sample rows, documentation or database access.</p></div>
+        <div><h4>Approach</h4><p>I mapped the hotel onto the schema in twelve <span class="keep">T-SQL</span> views and kept every business rule there, so each figure can be traced to a query. Twelve written assumptions are each paired with a query that tests them.</p></div>
+        <div><h4>Result</h4><p>A live report backed by a star schema and 78 documented DAX measures. A separate script recalculates all nine answers from the raw tables and confirms that they match.</p></div>
+      </div>
+      <ol class="flow" aria-label="Data flow for Hotel Operations Analytics">
+        <li><b>17 source tables</b>Forms, answers and status events</li>
+        <li><b>12 SQL views</b>All business rules, in <span class="keep">T-SQL</span></li>
+        <li><b>Star schema</b>Three fact tables, eight dimensions</li>
+        <li><b>78 DAX measures</b>Individually documented</li>
+        <li><b>Nine-page report</b>In Power BI and in the browser</li>
+      </ol>
+    </article>
+
+    <article class="project" id="vibesmap">
+      <header>
+        <h3>VibesMap Today</h3>
+        <p>The analytics dashboard for VibesMap, a guide to Cape Town’s restaurants, bars, nightlife and events.</p>
+      </header>
+      <div class="main">
+        <figure class="visual sql">
+          <pre tabindex="0" role="region" aria-label="A simplified SQL query that adds recent raw visits to nightly totals"><code><em>-- Nightly totals, for rolled-up days</em>
+<i>SELECT</i> day, visitors
+  <i>FROM</i> daily_site
+ <i>WHERE</i> day &lt; date('now')
+
+<i>UNION ALL</i>
+
+<em>-- Raw visits, for the days since</em>
+<i>SELECT</i> day, <i>COUNT</i>(<i>DISTINCT</i> visitor_day)
+  <i>FROM</i> events
+ <i>WHERE</i> event = 'view'
+   <i>AND</i> day &lt; date('now')
+   <i>AND</i> day &gt; (<i>SELECT MAX</i>(day)
+                <i>FROM</i> daily_site)
+ <i>GROUP BY</i> day;</code></pre>
+          <figcaption>The pattern behind six of the seven live queries, simplified</figcaption>
+        </figure>
+        <div class="side">
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Owner of the dashboard and project tracker, responsible for app maintenance</dd></div>
+            <div><dt>Tools</dt><dd>SQL, Cloudflare D1, spreadsheets</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="button" href="https://vibesmap.co.za">Visit VibesMap</a>
+          </div>
+        </div>
+      </div>
+      <div class="case">
+        <div><h4>Problem</h4><p>The app keeps individual visits for three days, then only nightly totals, so no single table holds the full picture.</p></div>
+        <div><h4>Approach</h4><p>Seven SQL queries run each time the dashboard opens. Six of them join the nightly totals to the raw visits for the days since, so the figures stay current.</p></div>
+        <div><h4>Result</h4><p>One page that shows who turns up, what holds their attention, what there is to find and what Instagram sends, with every figure defined. A shared tracker covers tasks, venues, events and documentation.</p></div>
+      </div>
+      <ol class="flow" aria-label="Data flow for VibesMap Today">
+        <li><b>App visits</b>Recorded as people browse</li>
+        <li><b>Raw events</b>Kept for three days</li>
+        <li><b>Nightly totals</b>By day, page and platform</li>
+        <li><b>Seven SQL queries</b>Run on Cloudflare D1 on opening</li>
+        <li><b>Dashboard</b>The last 7, 14, 30 or 90 days, against the period before</li>
+      </ol>
+    </article>
+
+    <article class="project" id="ea-pro-sync">
+      <header>
+        <h3>EA Pro Sync</h3>
+        <p>A copy-trading application. When a mentor trades in MetaTrader 5, the same trade opens in each student’s account, sized to that student’s own risk settings.</p>
+      </header>
+      <div class="main">
+        <figure class="visual phones">
+          <div>
+            <img src="assets/ea-pro-sync-sign-in.webp" width="780" height="1400" alt="The EA Pro Sync sign-in screen, with a choice of student or mentor and empty email and password fields.">
+            <img src="assets/ea-pro-sync-link-account.webp" width="780" height="1400" alt="The screen for linking a trading account, offering a cloud connection, MetaTrader 5 on a computer, or a demo account.">
+          </div>
+          <figcaption>Signing in, and choosing how to connect a trading account</figcaption>
+        </figure>
+        <div class="side">
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Developer and maintainer</dd></div>
+            <div><dt>Tools</dt><dd>TypeScript, Cloudflare Workers and D1, Expo, Electron, MQL5</dd></div>
+            <div><dt>Status</dt><dd>Demo trading accounts only, private code</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="case">
+        <div><h4>Problem</h4><p>A copied trade has to arrive quickly, arrive only once and respect each student’s limits, even when a connection drops.</p></div>
+        <div><h4>Approach</h4><p>MetaTrader robots on each side talk to an API on Cloudflare Workers. Every event carries an ID, so a resend is never copied twice, and all copies of one trade are saved in a single transaction.</p></div>
+        <div><h4>Result</h4><p>In a live test on demo accounts, the copy opened one second after the mentor’s trade. Moving the server next to its database and cutting round trips reduced the test site’s delay from 1.8 to about 0.4 seconds. 59 automated tests cover the server.</p></div>
+      </div>
+      <ol class="flow" aria-label="Data flow for EA Pro Sync">
+        <li><b>Mentor’s MetaTrader 5</b>Sends each open, change and close</li>
+        <li><b>API</b>Sizes a copy for every student</li>
+        <li><b>Database</b>One transaction per trade</li>
+        <li><b>Order queue</b>Passes each order on as soon as it is ready</li>
+        <li><b>Student’s MetaTrader 5</b>Places the order and confirms it</li>
+      </ol>
+    </article>
+
+    <article class="project" id="topformer">
+      <header>
+        <h3>TopFormer</h3>
+        <p>Honours research: a transformer model that predicts cervical cancer subtype and treatment outcome from genomic data and tissue slides.</p>
+      </header>
+      <div class="main">
+        <figure class="visual files">
+          <h4>Source files prepared for the model</h4>
+          <ul>
+            <li class="slides"><span>Tissue slides</span><span class="bar" style="--n:1457">1,457</span><small>603 unique, 854 repeats</small></li>
+            <li><span>Copy number</span><span class="bar" style="--n:373">373</span></li>
+            <li><span>Methylation</span><span class="bar" style="--n:311">311</span></li>
+            <li><span>Gene expression</span><span class="bar" style="--n:305">305</span></li>
+            <li><span>Mutations</span><span class="bar" style="--n:287">287</span></li>
+          </ul>
+        </figure>
+        <div class="side">
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Honours research, University of Cape Town, 2025</dd></div>
+            <div><dt>Tools</dt><dd>Python, PyTorch, scikit-learn, pandas</dd></div>
+            <div><dt>Data</dt><dd>The Cancer Genome Atlas, cervical cancer set</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="button" href="https://github.com/IndigoRoses/Cancer-subtype-and-Drug-Prediction-Transfromer">View code</a>
+          </div>
+        </div>
+      </div>
+      <div class="case">
+        <div><h4>Problem</h4><p>The data came as 1,276 genomic files of four types and 1,457 slide files, many of them repeats, and all of it had to be matched to individual patients.</p></div>
+        <div><h4>Approach</h4><p>On the Ilifu research computing cluster I merged the genomic files, matched them to patients and removed the repeated slides. The model builds on PathOmics, a published model, and adds persistent homology to describe the shape of the tissue.</p></div>
+        <div><h4>Result</h4><p>Two versions of the model, trained with and without the shape features so that their effect can be compared. The code is public.</p></div>
+      </div>
+      <div class="merge" role="group" aria-label="How TopFormer combines its inputs">
+        <ul class="in">
+          <li><b>Genomic data</b>Four types, read by a small neural network</li>
+          <li><b>Tissue slides</b>256-pixel patches, read by a ResNet50</li>
+          <li><b>Tissue shape</b>Persistent homology, with its own encoder</li>
+        </ul>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16.7C55 16.7 45 50 100 50"/><path d="M0 50H100"/><path d="M0 83.3C55 83.3 45 50 100 50"/></svg>
+        <div class="model"><div><b>Transformer</b>Combines the three for each patient</div></div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C55 50 45 25 100 25"/><path d="M0 50C55 50 45 75 100 75"/></svg>
+        <ul class="out">
+          <li><b>Cancer subtype</b>Which kind of tumour it is</li>
+          <li><b>Treatment outcome</b>How the patient responded</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block panel" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li>
+        <p class="when">February 2026 to present</p>
+        <div><h3>Data Analyst</h3><p class="where">Arealytics, Cape Town</p></div>
+        <p>Research, clean, validate and maintain commercial real estate data for property transaction analysis. Check, reconcile and standardise records from several sources, and turn them into market insight.</p>
+      </li>
+      <li>
+        <p class="when">June 2025 to February 2026</p>
+        <div><h3>Data Analyst</h3><p class="where">SubjectWell SA, Cape Town</p></div>
+        <p>Analysed clinical trial recruitment and healthcare provider data in SQL, tracked KPIs, and built monthly reports and dashboards in Power BI and Excel. Validated the datasets behind them.</p>
+      </li>
+      <li>
+        <p class="when">May 2024 to June 2025</p>
+        <div><h3>Clinical Trial Recruiter</h3><p class="where">SubjectWell SA, Cape Town</p></div>
+        <p>Screened patients for eligibility and collected structured patient data.</p>
+      </li>
+    </ol>
+
+    <div class="study">
+      <div>
+        <h2>Certifications</h2>
+        <ul>
+          <li><b>Microsoft Certified: Fabric Data Engineer Associate</b><span>DP-700, 2026</span></li>
+          <li><b>Microsoft Certified: Fabric Analytics Engineer Associate</b><span>DP-600, 2026</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <ul>
+          <li><b>BSc (Medical Sciences) Honours in Bioinformatics</b><span>University of Cape Town, 2025</span></li>
+          <li><b>BSc in Biochemistry</b><span>University of Pretoria, 2020 to 2023</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="rows">
+      <div><dt>Data engineering</dt><dd>ETL and ELT development, data ingestion, pipeline orchestration, lakehouses and warehouses, data transformation, data quality, database optimisation</dd></div>
+      <div><dt>Analytics engineering</dt><dd>Data modelling, semantic modelling, denormalisation, dataflows</dd></div>
+      <div><dt>Languages</dt><dd>SQL (T-SQL, PostgreSQL), Python (pandas, NumPy, Matplotlib, Seaborn), DAX, Excel VBA</dd></div>
+      <div><dt>Business intelligence</dt><dd>Power BI, Excel, KPI tracking, dashboard design, report automation, data storytelling</dd></div>
+      <div><dt>Machine learning</dt><dd>Model training and evaluation, tuning, feature engineering and selection, supervised and unsupervised learning</dd></div>
+      <div><dt>Platforms</dt><dd>Microsoft Fabric, Data Factory, Power BI Service, Azure Data Services, Git, Visual Studio Code</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Contact</h2>
+        <p>Please email me for a copy of my CV, or to discuss any of this work.</p>
+      </div>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:chantelleshumba14@gmail.com">chantelleshumba14@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/chantelle-shumba-159bab216">linkedin.com/in/chantelle-shumba-159bab216</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/IndigoRoses">github.com/IndigoRoses</a></dd></div>
+        <div><dt>Location</dt><dd>Cape Town, South Africa</dd></div>
+      </dl>
+    </div>
+    <footer>© 2026 Chantelle Shumba</footer>
+  </div>
+</section>
+</body>
+</html>
