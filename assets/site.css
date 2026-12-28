@@ -53,23 +53,24 @@ a:hover { text-decoration-thickness: 2px; }
 .site .name { font-weight: 650; letter-spacing: -0.01em; }
 .site nav { display: flex; gap: clamp(16px, 2.6vw, 34px); font-size: 16px; }
 
-/* Introduction */
-.intro { background: var(--navy); color: #fff; overflow: hidden; }
-.intro .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; --above: clamp(48px, 5.4vw, 80px); --below: clamp(40px, 4.4vw, 64px); padding-block: var(--above) var(--below); }
-.intro h1 { font-size: clamp(42px, 5vw, 68px); line-height: 1.03; letter-spacing: -0.032em; }
-.intro .role { margin-top: 20px; font-size: clamp(19px, 1.55vw, 22px); line-height: 1.4; font-weight: 550; color: var(--mist); text-wrap: balance; }
-.intro .about { margin-top: 16px; font-size: 18px; max-width: 33em; text-wrap: pretty; }
-.intro .actions { margin-top: 30px; }
+/* Introduction: centred text, with the animation running across the full width around it */
+.intro { background: var(--navy); color: #fff; text-align: center; overflow: hidden; }
+.intro .top { position: relative; padding-block: clamp(42px, 3.5vw, 54px) 250px; }
+.intro .words { position: relative; z-index: 1; }
+.intro h1 { font-size: clamp(42px, 5vw, 70px); line-height: 1.04; letter-spacing: -0.032em; }
+.intro .role { margin-top: 16px; font-size: clamp(19px, 1.55vw, 22px); line-height: 1.4; font-weight: 550; color: var(--mist); text-wrap: balance; }
+.intro .about { margin: 14px auto 0; max-width: 40em; font-size: 18px; text-wrap: balance; }
+.intro .actions { justify-content: center; margin-top: 26px; }
 .intro .button { background: #fff; border-color: #fff; color: var(--navy); }
 .intro .button:hover { background: var(--mist); border-color: var(--mist); }
-.intro .button.plain { background: none; border-color: rgba(255, 255, 255, 0.4); color: #fff; }
-.intro .button.plain:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+.intro .button.plain { background: var(--navy); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+.intro .button.plain:hover { background: #2a3160; border-color: #fff; }
 
-/* The animation in the introduction, drawn by motion.js. It fills the space from the text to the edge of the screen. */
-.motion { --side: calc((100vw - min(1180px, 100vw - 2 * var(--gutter))) / 2); position: relative; align-self: stretch; min-height: 420px; margin: calc(-1 * var(--above)) calc(-1 * var(--side)) calc(-1 * var(--below)) 0;
+/* The animation, drawn by motion.js, which also sets --x, --y and --reach for the light behind the ring */
+.motion { position: absolute; inset: 0 calc((100% - 100vw) / 2);
   background: radial-gradient(circle var(--reach) at var(--x) var(--y), rgba(122, 136, 240, 0.4), rgba(122, 136, 240, 0.28) 20%, rgba(122, 136, 240, 0.15) 42%, rgba(122, 136, 240, 0.05) 70%, rgba(122, 136, 240, 0)); }
 .motion canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.motion button { position: absolute; right: calc(var(--side) - 12px); bottom: 8px; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: none; color: var(--mist); opacity: 0.7; cursor: pointer; }
+.motion button { position: absolute; left: calc(50% - 22px); bottom: 8px; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: none; color: var(--mist); opacity: 0.7; cursor: pointer; }
 .motion button:hover, .motion button:focus-visible { opacity: 1; }
 .motion button[hidden] { display: none; }
 .motion path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -164,8 +165,7 @@ a:hover { text-decoration-thickness: 2px; }
 .contact footer { margin-top: clamp(40px, 5vw, 72px); font-size: 14.5px; color: var(--mist); }
 
 @media (max-width: 960px) {
-  .intro .top, .main, .contact .split { grid-template-columns: minmax(0, 1fr); }
-  .motion { min-height: clamp(250px, 46vw, 400px); margin: calc(-0.4 * var(--above)) calc(-1 * var(--side)) calc(-1 * var(--below)); }
+  .main, .contact .split { grid-template-columns: minmax(0, 1fr); }
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .case p { max-width: 40em; }
@@ -193,6 +193,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 620px) {
   .site { position: static; }
+  .intro .top { padding-bottom: 214px; }
+  .intro .actions { gap: 10px; }
+  .intro .button { padding-inline: 14px; }
   .site .wrap { flex-wrap: wrap; gap: 0 18px; padding-block: 6px; }
   .site nav { gap: 18px; }
   html { scroll-padding-top: 0; }
