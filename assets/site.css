@@ -87,7 +87,7 @@ a:hover { text-decoration-thickness: 2px; }
 .project + .project { margin-top: clamp(56px, 6.4vw, 96px); border-top: 1px solid var(--line); }
 .project header p { margin-top: 10px; max-width: 46em; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
 .main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px clamp(32px, 4.4vw, 64px); margin-top: 30px; align-items: start; }
-.visual figcaption { margin-top: 10px; font-size: 14.5px; color: var(--soft); }
+.project figcaption { margin-top: 10px; font-size: 14.5px; color: var(--soft); }
 .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 .facts { font-size: 16px; line-height: 1.5; border-bottom: 1px solid var(--line); }
 .facts div { padding-block: 13px; border-top: 1px solid var(--line); }
@@ -106,7 +106,19 @@ a:hover { text-decoration-thickness: 2px; }
 .flow li:last-child::after { background: var(--indigo); }
 .flow b { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 650; color: var(--ink); }
 
-/* VibesMap Today */
+/* VibesMap Today: the dashboard beside the query behind it, with the facts in a row underneath */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin-top: 30px; }
+.pair figure { display: flex; flex-direction: column; }
+.pair pre { flex: 1; display: grid; align-content: center; }
+.strip { margin-top: 30px; }
+.strip .actions { margin-top: 24px; }
+@media (min-width: 961px) {
+  .strip, .strip .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 48px); }
+  .strip { align-items: center; border-block: 1px solid var(--line); }
+  .strip .facts { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 0; }
+  .strip .facts div { border: 0; }
+  .strip .actions { margin: 0; }
+}
 .sql pre { padding: 26px 28px; border-radius: 6px; background: var(--navy); color: #fff; font: 400 14.5px/1.66 var(--code); overflow-x: auto; }
 .sql i { font-style: normal; color: #9fb0ff; }
 .sql em { font-style: normal; color: #a4abc9; }
@@ -165,7 +177,7 @@ a:hover { text-decoration-thickness: 2px; }
 .contact footer { margin-top: clamp(40px, 5vw, 72px); font-size: 14.5px; color: var(--mist); }
 
 @media (max-width: 960px) {
-  .main, .contact .split { grid-template-columns: minmax(0, 1fr); }
+  .main, .pair, .contact .split { grid-template-columns: minmax(0, 1fr); }
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .case p { max-width: 40em; }
