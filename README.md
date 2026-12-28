@@ -13,6 +13,6 @@ The source for **[indigoroses.github.io](https://indigoroses.github.io/)**, my d
 
 ## Editing the site
 
-It is plain HTML and CSS, with no build step. The words are in `index.html`; the styling, images and font are in `assets`. GitHub Pages publishes every change on the `main` branch within a few minutes.
+It is plain HTML and CSS with one small script, and no build step. The words are in `index.html`; the styling, images, font and the header animation (`motion.js`) are in `assets`. After changing the styling or the animation, raise the `?v=` number on its link in `index.html` so that browsers fetch the new version. GitHub Pages publishes every change on the `main` branch within a few minutes.
 
 The typeface is Libre Franklin, used under the SIL Open Font License (`assets/libre-franklin-licence.txt`).

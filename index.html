@@ -13,12 +13,13 @@
 <meta property="og:image" content="https://indigoroses.github.io/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Chantelle Shumba, data engineering and analytics portfolio, beside a dashboard from one of her projects.">
+<meta property="og:image:alt" content="Chantelle Shumba, data engineering and analytics portfolio, beside points of light that pass through a ring and come out in rows.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161c3f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script src="assets/motion.js?v=2" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#projects">Skip to projects</a>
@@ -49,10 +50,10 @@
           <a class="button plain" href="https://github.com/IndigoRoses">GitHub</a>
         </div>
       </div>
-      <figure>
-        <img src="assets/hotel-room-cleans.webp" width="1400" height="900" alt="The Room Cleans page of a hotel dashboard: 3,417 cleans completed, a chart of the mix by month showing turndown service starting in March, and the volume for each month.">
-        <figcaption>Hotel Operations Analytics, built on synthetic data</figcaption>
-      </figure>
+      <div class="motion">
+        <canvas role="img" aria-label="Animation: scattered points of different colours and sizes drift through a ring and come out sorted into even rows."></canvas>
+        <button type="button" aria-label="Pause the animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 7v10M15 7v10"/><path class="play" d="M9 6.500l8.500 5.500L9 17.500z"/></svg></button>
+      </div>
     </div>
     <dl class="glance">
       <div><dt>Current role</dt><dd>Data Analyst at Arealytics, Cape Town</dd></div>
