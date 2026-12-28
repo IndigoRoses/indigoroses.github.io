@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#161c3f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script src="assets/motion.js?v=3" defer></script>
 </head>
 <body id="top">
@@ -114,8 +114,12 @@
         <h3>VibesMap Today</h3>
         <p>The analytics dashboard for VibesMap, a guide to Cape Town’s restaurants, bars, nightlife and events.</p>
       </header>
-      <div class="main">
-        <figure class="visual sql">
+      <div class="pair">
+        <figure class="shot">
+          <a href="assets/vibesmap-today.webp"><img src="assets/vibesmap-today.webp" width="1240" height="1130" alt="The VibesMap Today dashboard with sample figures, opens at full size: a written summary, three key findings, five headline numbers and a bar chart of people a day over 30 days against the 30 days before."></a>
+          <figcaption>The dashboard, shown with sample figures</figcaption>
+        </figure>
+        <figure class="sql">
           <pre tabindex="0" role="region" aria-label="A simplified SQL query that adds recent raw visits to nightly totals"><code><em>-- Nightly totals, for rolled-up days</em>
 <i>SELECT</i> day, visitors
   <i>FROM</i> daily_site
@@ -133,14 +137,14 @@
  <i>GROUP BY</i> day;</code></pre>
           <figcaption>The pattern behind six of the seven live queries, simplified</figcaption>
         </figure>
-        <div class="side">
-          <dl class="facts">
-            <div><dt>Role</dt><dd>Owner of the dashboard and project tracker, responsible for app maintenance</dd></div>
-            <div><dt>Tools</dt><dd>SQL, Cloudflare D1, spreadsheets</dd></div>
-          </dl>
-          <div class="actions">
-            <a class="button" href="https://vibesmap.co.za">Visit VibesMap</a>
-          </div>
+      </div>
+      <div class="strip">
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Owner of the dashboard and project tracker, responsible for app maintenance</dd></div>
+          <div><dt>Tools</dt><dd>SQL, Cloudflare D1, spreadsheets</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="button" href="https://vibesmap.co.za">Visit VibesMap</a>
         </div>
       </div>
       <div class="case">
